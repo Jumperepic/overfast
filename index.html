@@ -31,7 +31,7 @@
   --lean:8deg; --out:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box;margin:0}
-html{background:var(--ground);color:var(--text);font:400 17px/1.35 RC,"Roboto Condensed",sans-serif;-webkit-text-size-adjust:100%;color-scheme:dark}
+html{background:linear-gradient(var(--ground) 90px,transparent 420px),var(--ground) url(data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAQBgCdASogABIAPjEUh0KiIQwGAwAQAYJQBOmUI6g8Y4zlw6wHkCDAAGZzq9WOCzIiRDX2W+bZqaAA/v8wcbB2h5st76p3dQPAWooXFN/C7Oflsjxpto7Mdzr91s85ILY9vR3/cR+8oB5zKQ+vfY7C2DnNSyoLjG3TJg0dUUO7vYOyHPMd6e9/S+/8NUl1/HmVZEheu2KzyvevAJD7eh3h+3CyiQ80oPAlcWbligTlpkgm6gAAAA==) 0 0/100% 100% no-repeat;background-attachment:fixed;color:var(--text);font:400 17px/1.35 RC,"Roboto Condensed",sans-serif;-webkit-text-size-adjust:100%;color-scheme:dark}
 body{min-height:100svh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 ::selection{background:var(--orange);color:var(--ink)}
 a{color:inherit;text-decoration:none}
@@ -41,13 +41,15 @@ svg{display:block;fill:currentColor}
 
 /* Only the reader's language is shown; the other one leaves the page and the screen reader. */
 html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none}
-/* One word on <body> at launch: "soon" becomes "live". */
-.soon .if-live,.live .if-soon{display:none}
+/* The light behind the panels is their own picture, 32 px wide and stretched: no file, no filter. */
+/* One word on <body> at launch: "soon" becomes "live". Until then Roblox shows visitors an error, so its panel is no link. */
+.soon :is(.if-live,.roblox .arrow),.live .if-soon{display:none}
 
 .head{position:relative;text-align:center;padding:0 20px 12px}
 .logo{display:block;width:min(100%,430px);height:auto;margin:0 auto -14px;
   -webkit-mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent),linear-gradient(var(--top,#000),#000 20% 72%,transparent);-webkit-mask-composite:source-in;
   mask:linear-gradient(90deg,transparent,#000 14% 86%,transparent),linear-gradient(var(--top,#000),#000 20% 72%,transparent);mask-composite:intersect}
+.head div{position:relative}
 .what,.cry{font-size:clamp(14px,4.4vw,22px);line-height:1.25}
 .cry{font-style:italic;font-weight:700;color:var(--orange)}
 .lang{position:absolute;top:8px;right:10px;min-width:48px;min-height:44px;font:italic 700 16px/1 RC,sans-serif;z-index:2}
@@ -63,14 +65,14 @@ html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none}
 .in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 20px 10px 26px;transform:skewX(var(--lean))}
 .name{font:italic 700 34px/1 RC,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
 .name svg{width:26px;height:26px;flex:none}
-.name .arrow{color:var(--orange);margin-left:2px;transition:transform .3s var(--out)}
+.name .arrow{margin-left:2px;transition:transform .3s var(--out)}
 .say{font-size:17px;line-height:1.25}
 .say svg{display:inline;width:13px;height:13px;margin-right:6px;vertical-align:-1px}
 
-.pick{flex:2.6 1 230px;min-height:226px;max-height:360px;border:3px solid var(--orange);box-shadow:0 0 0 5px rgba(255,106,26,.3)}
+.pick{flex:2.6 1 230px;min-height:226px;max-height:320px;border:3px solid var(--orange);box-shadow:0 0 0 5px rgba(255,106,26,.3)}
 .pick img{--spare:26px;height:78%}
-.pick::after{background:linear-gradient(0deg,var(--plate) 24%,rgba(10,12,16,.82) 42%,rgba(10,12,16,0) 66%)}
-.pick .in{justify-content:flex-end;padding:16px 22px 16px 32px}
+.pick::after{background:linear-gradient(0deg,var(--plate) 24%,rgba(10,12,16,.8) 58%,rgba(10,12,16,0) 86%)}
+.pick .in{justify-content:flex-end;padding:16px 36px 16px 24px}
 .pick .name{font-size:44px}
 .pick .name svg{width:36px;height:36px}
 .go{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:270px;min-height:50px;margin-top:8px;padding:0 16px 0 22px;
@@ -84,34 +86,48 @@ html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none}
 .copy.ok{border-color:var(--orange)}
 .hint{display:none;margin-top:10px}
 .inapp .hint{display:block}
+/* Inside TikTok its own panel is useless, and the hint needs the room. */
+.intiktok .tiktok{display:none}
 .legal{margin-top:10px;font-size:14px;color:var(--dim);text-wrap:balance}
 
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
 @media (hover:hover){
-  .mode:hover{border-color:var(--orange)}
+  .mode[href]:hover{border-color:var(--orange)}
   .mode:hover .arrow,.mode:hover .go svg{transform:translateX(6px)}
   .mode:hover .go{background:var(--orange-hot)}
   .copy:hover{border-color:var(--orange)}
 }
-.mode:active .in{opacity:.8}
+.mode[href]:active .in{opacity:.8}
+
+/* Upright tablets: the same stack, larger, in the middle of the screen. */
+@media (min-width:600px) and (min-height:900px){
+  body{justify-content:center}
+  .logo{width:480px;--top:transparent}
+  .modes{flex:0 0 640px;width:680px}
+  .mode{max-height:190px}
+  .pick{max-height:400px}
+}
 
 /* Wide screens get the game's own layout: three tall panels, the one you point at opens. */
-@media (min-width:900px) and (min-height:560px){
-  body{height:100svh;min-height:600px}
+@media (min-width:1000px) and (min-height:560px) and (min-aspect-ratio:5/4){
+  body{height:100svh;min-height:600px;justify-content:center}
+  .mode:not(:hover,:focus-visible) .arrow{display:none}
   .head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:34px;text-align:left;width:min(100%,1480px);margin:0 auto;padding:14px 60px 10px 40px}
   .logo{width:clamp(300px,27vw,420px);margin:0 0 -6px;--top:transparent}
   .what,.cry{font-size:clamp(24px,2.3vw,36px);line-height:1.12}
   .lang{position:static;font-size:19px}
-  .modes{flex-direction:row;gap:16px;width:min(100%,1480px);padding:6px 76px;min-height:0}
+  .modes{flex:1;flex-direction:row;gap:16px;width:min(100%,1480px);padding:6px 76px;min-height:0;max-height:820px}
   .mode{flex:1 1 0;min-height:0;max-height:none;border-width:1px;box-shadow:none}
   .mode img{--spare:64px;height:100%;object-position:var(--tall)}
   .mode::after{background:linear-gradient(0deg,rgba(8,9,12,.95) 6%,rgba(8,9,12,.6) 30%,rgba(8,9,12,0) 56%)}
   .in,.pick .in{justify-content:flex-end;padding:22px 52px 26px 18px;gap:7px}
   .name,.pick .name{font-size:clamp(34px,3vw,48px)}
   .name svg,.pick .name svg{width:.86em;height:.86em}
-  .say{font-size:19px}
+  .say{font-size:clamp(17px,1.4vw,19px);white-space:nowrap}
   .go{min-height:56px;font-size:24px}
   /* Exactly one panel is open: the pointed one, else Discord. */
-  .modes:not(:has(.mode:not(.pick):is(:hover,:focus-visible))) .pick,.mode:not(.pick):is(:hover,:focus-visible){flex-grow:2.1;border:3px solid var(--orange);box-shadow:0 0 0 5px rgba(255,106,26,.3)}
+  .modes:not(:has(.mode[href]:not(.pick):is(:hover,:focus-visible))) .pick,.mode[href]:not(.pick):is(:hover,:focus-visible){flex-grow:2.1;border:3px solid var(--orange);box-shadow:0 0 0 5px rgba(255,106,26,.3)}
   .foot{display:flex;align-items:center;justify-content:space-between;gap:30px;width:min(100%,1480px);padding:18px 76px 20px;text-align:left}
   .copy{width:auto;padding:6px 20px;flex:none}
   .legal{margin:0;text-align:right}
@@ -144,11 +160,11 @@ html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none}
     <img src="wallrun.webp" alt="">
     <span class="in">
       <span class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>DISCORD</span>
-      <span class="say"><span lang="en">News and sneak peeks first</span><span lang="fr">Les nouvelles en premier</span></span>
+      <span class="say"><span lang="en">News and sneak peeks first</span><span lang="fr">Les infos en avant-première</span></span>
       <span class="go"><span lang="en">JOIN</span><span lang="fr">REJOINDRE</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 4.2 21 12l-7.8 7.8-2.2-2.2 4-4H3v-3.2h12l-4-4z"/></svg></span>
     </span>
   </a>
-  <a class="mode" href="https://www.roblox.com/games/80081395603312" style="--at:50% 44%;--tall:6% 40%">
+  <a class="mode roblox" data-href="https://www.roblox.com/games/80081395603312" style="--at:50% 44%;--tall:6% 40%">
     <img src="wolf.webp" alt="">
     <span class="in">
       <span class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></svg>ROBLOX<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 4.2 21 12l-7.8 7.8-2.2-2.2 4-4H3v-3.2h12l-4-4z"/></svg></span>
@@ -156,7 +172,7 @@ html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none}
       <span class="say if-live"><span lang="en">Play now</span><span lang="fr">Joue maintenant</span></span>
     </span>
   </a>
-  <a class="mode" href="https://www.tiktok.com/@playoverfast" style="--at:80% 46%;--tall:70% 40%">
+  <a class="mode tiktok" href="https://www.tiktok.com/@playoverfast" style="--at:80% 46%;--tall:70% 40%">
     <img src="fps.webp" alt="">
     <span class="in">
       <span class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TIKTOK<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 4.2 21 12l-7.8 7.8-2.2-2.2 4-4H3v-3.2h12l-4-4z"/></svg></span>
@@ -167,11 +183,10 @@ html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none}
 
 <footer class="foot">
   <button class="copy" type="button"><span class="ask"><span lang="en">Discord won't open? Copy the invite</span><span lang="fr">Discord ne s'ouvre pas ? Copie l'invitation</span></span><b>discord.gg/Pqx8QfE2Vh</b></button>
-  <p class="hint"><span lang="en">A button does nothing? Tap the three dots at the top, then open this page in your browser.</span><span lang="fr">Un bouton ne fait rien ? Touche les trois points en haut, puis ouvre cette page dans ton navigateur.</span></p>
+  <p class="hint"><span lang="en">Button stuck? Tap the three dots at the top, then pick your browser.</span><span lang="fr">Bouton bloqué ? Touche les trois points en haut, puis choisis ton navigateur.</span></p>
   <p class="legal"><span lang="en">Independent game, not affiliated with Roblox, Discord or TikTok.</span><span lang="fr">Jeu indépendant, sans lien avec Roblox, Discord ou TikTok.</span></p>
 </footer>
 
-<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
 <script>
 const root = document.documentElement, $ = s => document.querySelector(s)
 let saved = null
@@ -182,8 +197,13 @@ $(".lang").onclick = () => {
   try { localStorage.lang = root.lang } catch {}
 }
 
+const game = $(".roblox")
+if (document.body.matches(".live")) game.href = game.dataset.href
+
 // Apps like TikTok open links in their own small browser, where Discord sometimes cannot take over.
-if (/tiktok|musical_ly|bytedance|instagram|fban|fbav|snapchat/i.test(navigator.userAgent)) document.body.classList.add("inapp")
+const agent = navigator.userAgent, inTikTok = /tiktok|musical_ly|bytedance/i.test(agent)
+document.body.classList.toggle("intiktok", inTikTok)
+document.body.classList.toggle("inapp", inTikTok || /instagram|fban|fbav|snapchat/i.test(agent))
 
 const copy = $(".copy"), ask = $(".ask"), asked = ask.innerHTML
 ask.setAttribute("aria-live", "polite")
@@ -194,10 +214,10 @@ copy.onclick = async () => {
   catch {
     const box = Object.assign(document.createElement("textarea"), { value: link })
     document.body.append(box); box.select()
-    done = document.execCommand("copy"); box.remove()
+    done = document.execCommand("copy"); box.remove(); copy.focus()
   }
   const say = done
-    ? { en: "Copied. In Discord: + then Join a server", fr: "Copié. Dans Discord : + puis Rejoindre un serveur" }
+    ? { en: "Copied. In Discord: + then Join a server", fr: "Copié. Dans Discord : + puis Rejoindre" }
     : { en: "Copy is blocked here. Type this in Discord", fr: "Copie bloquée ici. Tape ceci dans Discord" }
   ask.textContent = say[root.lang]
   copy.classList.toggle("ok", done)
