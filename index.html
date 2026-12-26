@@ -116,6 +116,12 @@ html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none}
   .mode:not(.pick){flex-basis:72px;min-height:72px}
 }
 
+/* A phone on its side: logo and words share one line. */
+@media (min-width:600px) and (max-height:500px){
+  .head{display:flex;align-items:center;justify-content:center;gap:24px;padding:0 56px 12px;text-align:left}
+  .logo{width:200px;margin:0}
+}
+
 /* Wide screens get the game's own layout: three tall panels, the one you point at opens. */
 @media (min-width:1000px) and (min-height:560px) and (min-aspect-ratio:5/4){
   body{height:100svh;min-height:600px;justify-content:center}
@@ -129,7 +135,7 @@ html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none}
   .mode img{--spare:64px;height:100%;object-position:var(--tall)}
   .mode::after{background:linear-gradient(0deg,rgba(8,9,12,.95) 6%,rgba(8,9,12,.6) 30%,rgba(8,9,12,0) 56%)}
   .in,.pick .in{justify-content:flex-end;padding:22px 52px 26px 18px;gap:7px}
-  .name,.pick .name{font-size:clamp(34px,3vw,48px)}
+  .name,.pick .name{font-size:clamp(30px,3vw,48px)}
   .name svg,.pick .name svg{width:.86em;height:.86em}
   .say{font-size:clamp(17px,1.4vw,19px);white-space:nowrap}
   .go{min-height:56px;font-size:24px}
@@ -159,7 +165,7 @@ html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none}
     <p class="what"><span lang="en">First-person tag on Roblox.</span><span lang="fr">Le jeu du loup à la première personne, sur Roblox.</span></p>
     <p class="cry"><span lang="en">Run. Wallrun. Don't look back.</span><span lang="fr">Cours, même sur les murs. Ne te retourne pas.</span></p>
   </div>
-  <button class="lang" type="button"><span lang="en">FR<span class="sr"> : passer en français</span></span><span lang="fr">EN<span class="sr">: switch to English</span></span></button>
+  <button class="lang" type="button"><span lang="en">FR<span class="sr" lang="fr-FR"> : passer en français</span></span><span lang="fr">EN<span class="sr" lang="en-GB">: switch to English</span></span></button>
 </header>
 
 <nav class="modes" aria-label="OVERFAST">
@@ -167,7 +173,7 @@ html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none}
     <img src="wallrun.webp" alt="">
     <span class="in">
       <span class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>DISCORD</span>
-      <span class="say"><span lang="en">News and sneak peeks first</span><span lang="fr">Les infos en avant-première</span></span>
+      <span class="say"><span lang="en">News and playtests first</span><span lang="fr">Les infos et les tests en premier</span></span>
       <span class="go"><span lang="en">JOIN</span><span lang="fr">REJOINDRE</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 4.2 21 12l-7.8 7.8-2.2-2.2 4-4H3v-3.2h12l-4-4z"/></svg></span>
     </span>
   </a>
@@ -176,7 +182,7 @@ html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none}
     <span class="in">
       <span class="name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></svg>ROBLOX<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 4.2 21 12l-7.8 7.8-2.2-2.2 4-4H3v-3.2h12l-4-4z"/></svg></span>
       <span class="say if-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a6 6 0 0 0-6 6v3H4v13h16V10h-2V7a6 6 0 0 0-6-6zm-3 9V7a3 3 0 0 1 6 0v3z"/></svg><span lang="en">Not open yet</span><span lang="fr">Pas encore ouvert</span></span>
-      <span class="say if-live"><span lang="en">Play now</span><span lang="fr">Joue maintenant</span></span>
+      <span class="say if-live"><span lang="en">Play on PC</span><span lang="fr">Joue sur PC</span></span>
     </span>
   </a>
   <a class="mode tiktok" href="https://www.tiktok.com/@playoverfast" style="--at:80% 46%;--tall:70% 40%">
@@ -190,7 +196,7 @@ html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none}
 
 <footer class="foot">
   <button class="copy" type="button"><span class="ask"><span lang="en">Discord won't open? Copy the invite</span><span lang="fr">Discord ne s'ouvre pas ? Copie l'invitation</span></span><b>discord.gg/VjpFZJTSZv</b></button>
-  <p class="hint"><span lang="en">Button stuck? Tap ••• at the top, then open this page in your browser.</span><span lang="fr">Bouton bloqué ? Touche ••• en haut, puis ouvre la page dans ton navigateur.</span></p>
+  <p class="hint"><span lang="en">Button stuck? Tap <span role="img" aria-label="the three dots">•••</span> at the top, then open this page in your browser.</span><span lang="fr">Bouton bloqué ? Touche <span role="img" aria-label="les trois points">•••</span> en haut, puis ouvre la page dans ton navigateur.</span></p>
   <p class="legal"><span lang="en">Independent game, not affiliated with Roblox, Discord or TikTok.</span><span lang="fr">Jeu indépendant, sans lien avec Roblox, Discord ou TikTok.</span></p>
 </footer>
 
